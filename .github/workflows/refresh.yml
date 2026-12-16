@@ -77,7 +77,9 @@ jobs:
         if: steps.save.outputs.changed == 'true' || github.event_name != 'schedule'
         run: |
           mkdir _site
-          cp -R index.html 404.html robots.txt fonts _site/
+          cp -R index.html 404.html robots.txt sitemap.xml fonts _site/
+          # the files search engines ask for to confirm the site is his: a Google one, and the IndexNow key
+          for f in google*.html [0-9a-f]*.txt; do if [ -e "$f" ]; then cp "$f" _site/; fi; done
           if [ -n "$(ls -A img 2>/dev/null)" ]; then cp -R img _site/; fi
 
       - uses: actions/upload-pages-artifact@v5
