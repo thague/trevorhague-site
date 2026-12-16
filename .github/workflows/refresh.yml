@@ -1,11 +1,12 @@
 name: Refresh the page
 
-# Fetches the current page once an hour and publishes it when it has changed. If the fetch fails, or what comes
+# Fetches the current page several times an hour and publishes it when it has changed. If the fetch fails, or what comes
 # back is not the page, nothing is replaced and the site keeps showing the last good copy.
 
 on:
   schedule:
-    - cron: '17 * * * *'
+    # GitHub runs only some of the scheduled times it is given, so it is given four an hour
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -30,7 +31,8 @@ jobs:
           PAGE_URL: ${{ secrets.PAGE_URL }}
         run: |
           set -euo pipefail
-          curl --fail --silent --show-error --max-time 60 --retry 3 --retry-delay 20 -o new.html "$PAGE_URL"
+          # curl stays quiet on purpose: its own error lines name the host, and this log is public
+          curl --fail --silent --max-time 60 --retry 3 --retry-delay 20 -o new.html "$PAGE_URL" || { echo "The page could not be fetched."; exit 1; }
           grep -q '<meta name="site-export" content="ok">' new.html
           grep -q '</html>' new.html
           test "$(wc -c < new.html)" -gt 300
@@ -39,6 +41,23 @@ jobs:
           # that still carries one is not published.
           perl -0pi -e 's{<script>(?:(?!</script>).)*?__CF\$cv\$params(?:(?!</script>).)*?</script>}{}gs' new.html
           ! grep -q 'cdn-cgi/' new.html
+          # The page's pictures (his photo, the covers of his Instagram posts) sit beside it in img/. Each one the
+          # page names that is not here yet is fetched from the same private address, and one the page no longer
+          # names is dropped. If a picture cannot be had, nothing is replaced and the last good copy stays up.
+          mkdir -p img
+          { grep -o '"/img/[A-Za-z0-9_-]*\.jpg"' new.html || true; } | tr -d '"' | sed 's#^/img/##' | sort -u > wanted.txt
+          while read -r f; do
+            if [ -s "img/$f" ]; then continue; fi
+            curl --fail --silent --max-time 60 --retry 3 --retry-delay 10 -o "img/$f.part" "$PAGE_URL/img/$f" || { echo "Picture $f could not be fetched."; exit 1; }
+            # a JPEG starts with these three bytes; an error page does not
+            test "$(head -c 3 "img/$f.part" | od -An -tx1 | tr -d ' \n')" = "ffd8ff" || { echo "Picture $f is not a picture."; exit 1; }
+            mv "img/$f.part" "img/$f"
+          done < wanted.txt
+          for have in img/*.jpg; do
+            if [ -e "$have" ] && ! grep -qx "$(basename "$have")" wanted.txt; then rm -f "$have"; fi
+          done
+          echo "Pictures on the page: $(wc -l < wanted.txt | tr -d ' ')"
+          rm -f wanted.txt
           mv new.html index.html
           date -u +%F > checked.txt
 
@@ -49,7 +68,7 @@ jobs:
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "site-refresh"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add index.html checked.txt
+            git add -A index.html checked.txt img
             git commit -m "Refresh the page"
             git push
           fi
@@ -59,6 +78,7 @@ jobs:
         run: |
           mkdir _site
           cp -R index.html 404.html robots.txt fonts _site/
+          if [ -n "$(ls -A img 2>/dev/null)" ]; then cp -R img _site/; fi
 
       - uses: actions/upload-pages-artifact@v5
         if: steps.save.outputs.changed == 'true' || github.event_name != 'schedule'
