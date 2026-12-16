@@ -162,6 +162,22 @@ footer{border-top:1px solid var(--rule);padding:34px 0 46px}
 @media (max-width:640px){
   .nav{gap:18px}.nav .out{display:none}.row,.two{grid-template-columns:1fr}.num{padding:28px 16px 24px 0}.btn{flex:1 1 100%;text-align:center}
   .arrows{display:none}.row:hover{padding-left:0;padding-right:0;background:none}
+  /* On a phone: every link is tall enough for a thumb, and the small print is not smaller than 13px */
+  .bar{height:58px;gap:14px}.me,.nav a,.links a{padding:12px 0}
+  .links{flex-wrap:wrap;gap:0 22px}
+  .num i,.stat i,.src,.fine{font-size:13px}
+  /* His photo stays whole but smaller, so the headline is on the first screen with it */
+  .hero.pic{padding-top:26px;gap:26px}.hero.pic .face{width:min(46vw,200px);margin:0 14px 14px 0}
+  .face::before{top:14px;right:-14px;bottom:-14px;left:14px}
+  .tick{width:72px;height:8px;margin-bottom:22px}.intro{margin-top:22px}.cta{margin-top:26px}
+  /* The four numbers sit two by two, so a partner sees them together */
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.num{padding:26px 12px 22px 0}
+  .num b{font-size:clamp(32px,10.4vw,44px)}.num span{font-size:14px;margin-top:10px}
+  .card{padding:26px 22px 28px}.card .btn{display:block;text-align:center}
+}
+@media (max-width:359px){
+  /* The narrowest phones: the bar's words fit without pushing the page sideways */
+  .me{font-size:13px;letter-spacing:.1em}.nav{gap:14px;font-size:13px}
 }
 </style>
 </head>
