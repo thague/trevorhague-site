@@ -22,9 +22,9 @@ a{color:inherit}
 .note{background:var(--red);color:#fff;font-size:13px;font-weight:600;text-align:center;padding:8px 16px}
 
 .bar{display:flex;align-items:center;justify-content:space-between;padding-top:30px}
-.me{font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+.me{font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
 .nav{display:flex;gap:26px;font-size:14px;font-weight:600}
-.nav a{text-decoration:none;opacity:.78}
+.nav a{text-decoration:none;opacity:.78;white-space:nowrap}
 .nav a:hover{opacity:1}
 
 .hero{padding:clamp(56px,10vw,130px) 0 clamp(48px,7vw,90px)}
@@ -95,7 +95,7 @@ footer{border-top:1px solid var(--rule);padding:34px 0 46px}
 .links a:hover{opacity:1}
 .fine{font-size:11.5px;line-height:1.6;color:#7d7d7d;margin-top:22px;max-width:70em}
 @media (max-width:640px){
-  .nav{gap:18px}.row,.two{grid-template-columns:1fr}.num{padding:28px 16px 24px 0}.btn{flex:1 1 100%;text-align:center}
+  .nav{gap:18px}.nav .out{display:none}.row,.two{grid-template-columns:1fr}.num{padding:28px 16px 24px 0}.btn{flex:1 1 100%;text-align:center}
 }
 </style>
 </head>
@@ -106,7 +106,7 @@ footer{border-top:1px solid var(--rule);padding:34px 0 46px}
         <a class="me" href="#top">Trevor Hague</a>
         <nav class="nav">
             <a href="#readers">Who reads</a>            <a href="#partners">Partners</a>
-            <a href="https://www.linkedin.com/in/trevordhague" rel="noopener">LinkedIn</a>        </nav>
+            <a class="out" href="https://www.linkedin.com/in/trevordhague" rel="noopener">LinkedIn</a>        </nav>
     </div>
     <div class="hero" id="top">
         <div class="tick"></div>
@@ -248,5 +248,5 @@ footer{border-top:1px solid var(--rule);padding:34px 0 46px}
         <p class="fine">LinkedIn impressions from LinkedIn&#039;s own analytics. Instagram views from Instagram&#039;s own analytics. Follower counts read from the profiles: LinkedIn. Audience make-up from LinkedIn&#039;s own analytics export; LinkedIn lists only the largest groups in each table. Every figure is measured; nothing here is estimated.</p>        <p class="fine">&copy; 2026 Trevor Hague</p>
     </div>
 </footer>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6aa2f363ad0a1d3',t:'MTc5NzM4NzM2OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6aa2f363ad0a1d3',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6aa357a6aaa476b',t:'MTc5NzM4NzYyNg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6aa357a6aaa476b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
