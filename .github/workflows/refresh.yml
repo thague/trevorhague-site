@@ -40,7 +40,10 @@ jobs:
           # not belong on this site (it asks this site for a file that is not here), so it comes out, and a copy
           # that still carries one is not published.
           perl -0pi -e 's{<script>(?:(?!</script>).)*?__CF\$cv\$params(?:(?!</script>).)*?</script>}{}gs' new.html
-          ! grep -q 'cdn-cgi/' new.html
+          # It also scrambles every email address and points the links at a decoder file of its own. The plain
+          # addresses go back in, so "Partner with me" opens an email.
+          perl .github/restore-email.pl new.html
+          if grep -q 'cdn-cgi/' new.html; then echo "The page still carries something the network added. Not published."; exit 1; fi
           # The page's pictures (his photo, the covers of his Instagram posts) sit beside it in img/. Each one the
           # page names that is not here yet is fetched from the same private address, and one the page no longer
           # names is dropped. If a picture cannot be had, nothing is replaced and the last good copy stays up.
